@@ -34,9 +34,29 @@ jobs:
       - uses: step-security/msvc-dev-cmd@22c98154b708dbd743e6f27a933cf6ceba3305c4 # v1.13.1
         if: runner.os == 'Windows'
       - uses: leafo/gh-actions-lua@32909a2dea0a48c433aec79e7fcd31b4cd55800f # v13.1.0
+        if: runner.os != 'Windows'
         with:
           luaVersion: ${{ matrix.lua }}
       - uses: leafo/gh-actions-luarocks@1c4a92caecc8f6850f673cbadfd57b3e555417ce # v6.1.1
+        if: runner.os != 'Windows'
+      - name: Get the Windows Lua and LuaRocks installer
+        if: runner.os == 'Windows'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: luarocks/hererocks
+          ref: ec31d070ae0076415c0175a2006b29496494d37a
+          path: .hererocks
+          persist-credentials: false
+      - name: Install Lua and LuaRocks with MSVC
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          LUA_VERSION: ${{ matrix.lua }}
+        run: |
+          $lua = if ($env:LUA_VERSION -eq 'luajit-2.1') { '--luajit', '@v2.1' } else { '--lua', $env:LUA_VERSION }
+          python .hererocks/hererocks.py "$env:RUNNER_TEMP/lua" @lua --target vs --luarocks 3.13.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "$env:RUNNER_TEMP\lua\bin" >> $env:GITHUB_PATH
       - name: Choose the release or development rockspec
         shell: bash
         env:
