@@ -39,4 +39,4 @@ See the [changelog](CHANGELOG.md) for version history and the [release checklist
 
 ## License
 
-MIT
+[MIT](LICENSE). The path helpers are derived from [LuaRocks](https://github.com/luarocks/luarocks).
