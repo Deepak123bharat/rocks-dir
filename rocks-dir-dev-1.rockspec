@@ -2,7 +2,7 @@ rockspec_format = "3.0"
 package = "rocks-dir"
 version = "dev-1"
 source = {
-	url = "git://github.com/Deepak123bharat/rocks-dir.git",
+	url = "git+https://github.com/Deepak123bharat/rocks-dir.git",
 }
 description = {
 	summary = "Generic utilities for handling pathnames.",
@@ -22,7 +22,7 @@ build = {
 	}
 }
 test_dependencies = {
-   "busted-htest",
+   "busted >= 2.0",
 }
 test = {
    type = "busted",
